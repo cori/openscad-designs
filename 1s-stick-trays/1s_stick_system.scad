@@ -5,13 +5,20 @@
 // Export:  openscad -D part=\"bin\" -o bin.stl 1s_stick_system.scad
 //          part = "bin" | "case_f1" | "lid_f1" | "wallet_f2" | "lid_f2"
 
-part = "bin";          // [bin, case_f1, lid_f1, wallet_f2, lid_f2, rowtray, blank]
-show_sticks = false;   // render-only: draw sticks in the tray (PNG previews)
+part = "bin";          // [bin, case_f1, lid_f1, wallet_f2, lid_f2, rowtray,
+                       //  blank, blank_lava680, blank_gnb850]
 
-/* [Stick envelope (worst case: GNB/RDQ 850 mAh)] */
-stick_l = 72;   // overall length incl. label wrap clearance
+/* [Stick envelopes]
+   Union worst case covers BOTH size classes:
+     BetaFPV Lava II 680mAh: 80 x 15 x 6.5   (long & skinny)
+     GNB 850mAh:             65 x 18 x 8     (short & thick)
+     RDQ 850mAh:             67 x 18 x 7.5   (fits inside the above) */
+stick_l = 82;   // overall length incl. label wrap clearance (covers 80 mm Lava II 680)
 stick_w = 19;   // width
 stick_t = 9;    // thickness
+lava680 = [80, 15, 6.5];
+gnb850  = [65, 18, 8];
+show_sticks = false;   // render-only: draw sticks in the tray (PNG previews)
 
 /* [Common] */
 wall  = 2.4;
@@ -141,6 +148,8 @@ module rrect(x, y, z, r)  // rounded-XY-corner box
 // every real stick does. Slightly rounded edges like a pouch cell.
 module blank()
   rrect(stick_l, stick_w, stick_t, 2);
+module blank_dim(d)  // exact-size blank of a specific stick class
+  rrect(d[0], d[1], d[2], 2);
 
 module rowtray() {
   ox = row_x;  oy = row_y;
@@ -191,3 +200,5 @@ if (part == "wallet_f2") cased_box(f2_inner_x, f2_inner_y, stick_t + f2_z_slack,
 if (part == "lid_f2")    cased_lid(f2_inner_x, f2_inner_y, f2_skirt);
 if (part == "rowtray")   rowtray();
 if (part == "blank")     blank();
+if (part == "blank_lava680") blank_dim(lava680);
+if (part == "blank_gnb850")  blank_dim(gnb850);
