@@ -5,7 +5,7 @@
 // Export:  openscad -D part=\"bin\" -o bin.stl 1s_stick_system.scad
 //          part = "bin" | "case_f1" | "lid_f1" | "wallet_f2" | "lid_f2"
 
-part = "bin";          // [bin, case_f1, lid_f1, wallet_f2, lid_f2, rowtray,
+part = "rowtray";          // [bin, case_f1, lid_f1, wallet_f2, lid_f2, rowtray,
                        //  blank, blank_lava680, blank_gnb850]
 
 /* [Stick envelopes]
