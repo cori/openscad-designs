@@ -133,9 +133,9 @@ module cased_lid(ix, iy, skirt) {
 // Shallow (row_layers deep), so capacity stays small per slot and everything
 // is reachable. 45-degree chamfers on the bottom outer edge and the rim inner
 // edge let loaded trays stack self-centering; empty trays nest on the chamfers.
-slot_x = stick_l + slot_slack_x;                       // 78
-slot_y = slot_across * stick_w + (slot_across - 1) * 1.0 + slot_slack_y;  // 41
-slot_z = row_layers * stick_t + 2;                     // 20
+slot_x = stick_l + slot_slack_x;                       // 88
+slot_y = slot_across * stick_w + (slot_across - 1) * 1.0 + slot_slack_y;  // 43
+slot_z = row_layers * stick_t + 2;                     // 29
 row_y  = row_slots * slot_y + (row_slots - 1) * div_wall + 2 * wall;
 row_x  = slot_x + 2 * wall;
 
